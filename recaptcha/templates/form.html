@@ -1,0 +1,251 @@
+<!--<h2>AI Course Recommendation</h2>-->
+
+<!--<form method="post">-->
+<!--  {% csrf_token %}-->
+
+<!--  <label>Education Level</label>-->
+<!--  <select name="education_level">-->
+<!--    <option>5th-9th</option>-->
+<!--    <option>10th</option>-->
+<!--    <option>12th</option>-->
+<!--    <option>Diploma</option>-->
+<!--    <option>Graduate</option>-->
+<!--    <option>Post-Graduate</option>-->
+<!--  </select>-->
+
+<!--  <label>Stream</label>-->
+<!--  <select name="stream">-->
+<!--    <option>Science</option>-->
+<!--    <option>Commerce</option>-->
+<!--    <option>Arts</option>-->
+<!--    <option>Other</option>-->
+<!--  </select>-->
+
+<!--  <label>Tech Comfort</label>-->
+<!--  <select name="tech_comfort">-->
+<!--    <option>Beginner</option>-->
+<!--    <option>Intermediate</option>-->
+<!--    <option>Advanced</option>-->
+<!--  </select>-->
+
+<!--  <label>Interest Domain</label>-->
+<!--  <select name="interest_domain">-->
+<!--    <option>AI/Data Science/Robotics</option>-->
+<!--    <option>Software/Full Stack</option>-->
+<!--    <option>Networking/Cloud/Cyber Security</option>-->
+<!--    <option>Accounting/Finance</option>-->
+<!--    <option>Office Automation</option>-->
+<!--    <option>Multimedia/CAD</option>-->
+<!--    <option>Hardware/Electronics</option>-->
+<!--  </select>-->
+
+<!--  <label>Programming Level</label>-->
+<!--  <select name="programming_level">-->
+<!--    <option>Basic</option>-->
+<!--    <option>Intermediate</option>-->
+<!--    <option>Advanced</option>-->
+<!--  </select>-->
+
+<!--  <label>Career Goal</label>-->
+<!--  <select name="career_goal">-->
+<!--    <option>Job</option>-->
+<!--    <option>Business</option>-->
+<!--    <option>Skill Upgrade</option>-->
+<!--    <option>Explore</option>-->
+<!--  </select>-->
+
+<!--  <label>Preferred Duration</label>-->
+<!--  <select name="preferred_duration">-->
+<!--    <option>Short</option>-->
+<!--    <option>Diploma</option>-->
+<!--    <option>Advanced Diploma</option>-->
+<!--    <option>Professional Diploma</option>-->
+<!--  </select>-->
+
+<!--  <label>Budget Range</label>-->
+<!--  <select name="budget_range">-->
+<!--    <option>Under 5000</option>-->
+<!--    <option>5000-10000</option>-->
+<!--    <option>10000-20000</option>-->
+<!--    <option>Above 20000</option>-->
+<!--  </select>-->
+
+<!--  <br><br>-->
+<!--  <button type="submit">Get Recommendation</button>-->
+<!--</form>-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Course Counselling</title>
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: #eef2f7;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .card {
+            background: #ffffff;
+            max-width: 900px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 25px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #34495e;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border-radius: 6px;
+            border: 1px solid #ccd1d9;
+            font-size: 14px;
+            background: #fff;
+        }
+
+        .btn {
+            width: 100%;
+            margin-top: 30px;
+            padding: 14px;
+            background: #4b6cb7;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #3a539b;
+        }
+
+        @media (max-width: 700px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>🎓 AI Course Counselling System</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="grid">
+
+            <div>
+                <label>Education Level</label>
+                <select name="education_level">
+                    <option>5th-9th</option>
+                    <option>10th</option>
+                    <option>12th</option>
+                    <option>Diploma</option>
+                    <option>Graduate</option>
+                    <option>Post-Graduate</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Stream</label>
+                <select name="stream">
+                    <option>Science</option>
+                    <option>Commerce</option>
+                    <option>Arts</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Tech Comfort</label>
+                <select name="tech_comfort">
+                    <option>Beginner</option>
+                    <option>Intermediate</option>
+                    <option>Advanced</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Interest Domain</label>
+                <select name="interest_domain">
+                    <option>AI/Data Science/Robotics</option>
+                    <option>Software/Full Stack</option>
+                    <option>Networking/Cloud/Cyber Security</option>
+                    <option>Accounting/Finance</option>
+                    <option>Office Automation</option>
+                    <option>Multimedia/CAD</option>
+                    <option>Hardware/Electronics</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Programming Level</label>
+                <select name="programming_level">
+                    <option>Basic</option>
+                    <option>Intermediate</option>
+                    <option>Advanced</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Career Goal</label>
+                <select name="career_goal">
+                    <option>Job</option>
+                    <option>Business</option>
+                    <option>Skill Upgrade</option>
+                    <option>Explore</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Preferred Duration</label>
+                <select name="preferred_duration">
+                    <option>Short</option>
+                    <option>Diploma</option>
+                    <option>Advanced Diploma</option>
+                    <option>Professional Diploma</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Budget Range</label>
+                <select name="budget_range">
+                    <option>Under 5000</option>
+                    <option>5000-10000</option>
+                    <option>10000-20000</option>
+                    <option>Above 20000</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn">
+            🚀 Get AI Recommendation
+        </button>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>AI Recommendation Result</title>-->
+<!--    <style>-->
+<!--        body {-->
+<!--            font-family: "Segoe UI", sans-serif;-->
+<!--            background: #eef2f7;-->
+<!--            margin: 0;-->
+<!--            padding: 40px;-->
+<!--        }-->
+
+<!--        .card {-->
+<!--            background: #ffffff;-->
+<!--            max-width: 850px;-->
+<!--            margin: auto;-->
+<!--            padding: 30px;-->
+<!--            border-radius: 12px;-->
+<!--            box-shadow: 0 10px 25px rgba(0,0,0,0.08);-->
+<!--        }-->
+
+<!--        h2 {-->
+<!--            text-align: center;-->
+<!--            color: #2c3e50;-->
+<!--        }-->
+
+<!--        .course {-->
+<!--            background: #f8fafc;-->
+<!--            padding: 18px;-->
+<!--            margin: 15px 0;-->
+<!--            border-left: 6px solid #4b6cb7;-->
+<!--            border-radius: 8px;-->
+<!--        }-->
+
+<!--        .course strong {-->
+<!--            font-size: 16px;-->
+<!--            color: #2c3e50;-->
+<!--        }-->
+
+<!--        .score {-->
+<!--            margin-top: 6px;-->
+<!--            font-size: 14px;-->
+<!--            color: #555;-->
+<!--        }-->
+
+<!--        .explain {-->
+<!--            margin-top: 30px;-->
+<!--            background: #f1f5ff;-->
+<!--            padding: 20px;-->
+<!--            border-radius: 10px;-->
+<!--        }-->
+
+<!--        .explain h3 {-->
+<!--            margin-top: 0;-->
+<!--            color: #2c3e50;-->
+<!--        }-->
+
+<!--        .explain ul {-->
+<!--            padding-left: 18px;-->
+<!--        }-->
+
+<!--        .explain li {-->
+<!--            margin-bottom: 6px;-->
+<!--            font-size: 14px;-->
+<!--        }-->
+
+<!--        .back {-->
+<!--            display: block;-->
+<!--            margin-top: 25px;-->
+<!--            text-align: center;-->
+<!--            text-decoration: none;-->
+<!--            font-weight: bold;-->
+<!--            color: #4b6cb7;-->
+<!--        }-->
+
+<!--        .back:hover {-->
+<!--            text-decoration: underline;-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--<div class="card">-->
+<!--    <h2>🏆 Top 3 Recommended Courses</h2>-->
+
+<!--    {% for r in results %}-->
+<!--        <div class="course">-->
+<!--            <strong>{{ r.course }}</strong>-->
+<!--            <div class="score">-->
+<!--                Match Strength: {{ r.percent }}% — <b>{{ r.level }}</b>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    {% endfor %}-->
+
+<!--    <div class="explain">-->
+<!--        <h3>🤖 Why AI Recommended This?</h3>-->
+<!--        <ul>-->
+<!--            {% for feature, impact in explanation.items %}-->
+<!--                <li>-->
+<!--                    <b>{{ feature }}</b> → Impact: {{ impact }}-->
+<!--                </li>-->
+<!--            {% endfor %}-->
+<!--        </ul>-->
+<!--    </div>-->
+
+<!--    <a class="back" href="/">⬅ Back to Counselling</a>-->
+<!--</div>-->
+
+<!--</body>-->
+<!--&lt;!&ndash;</html>&ndash;&gt;-->
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>AI Recommendation Result</title>-->
+<!--    <style>-->
+<!--        body {-->
+<!--            font-family: "Segoe UI", sans-serif;-->
+<!--            background: #eef2f7;-->
+<!--            padding: 40px;-->
+<!--        }-->
+<!--        .card {-->
+<!--            background: #ffffff;-->
+<!--            max-width: 850px;-->
+<!--            margin: auto;-->
+<!--            padding: 30px;-->
+<!--            border-radius: 12px;-->
+<!--            box-shadow: 0 10px 25px rgba(0,0,0,0.08);-->
+<!--        }-->
+<!--        h2 {-->
+<!--            text-align: center;-->
+<!--            color: #2c3e50;-->
+<!--        }-->
+<!--        .course {-->
+<!--            background: #f8fafc;-->
+<!--            padding: 16px;-->
+<!--            margin: 14px 0;-->
+<!--            border-left: 6px solid #4b6cb7;-->
+<!--            border-radius: 8px;-->
+<!--        }-->
+<!--        .score {-->
+<!--            font-size: 14px;-->
+<!--            color: #555;-->
+<!--        }-->
+<!--        .explain {-->
+<!--            margin-top: 30px;-->
+<!--            background: #f1f5ff;-->
+<!--            padding: 20px;-->
+<!--            border-radius: 10px;-->
+<!--        }-->
+<!--        .explain h3 {-->
+<!--            margin-top: 0;-->
+<!--            color: #2c3e50;-->
+<!--        }-->
+<!--        .explain p {-->
+<!--            margin: 8px 0;-->
+<!--            font-size: 14px;-->
+<!--        }-->
+<!--        .back {-->
+<!--            display: block;-->
+<!--            margin-top: 25px;-->
+<!--            text-align: center;-->
+<!--            font-weight: bold;-->
+<!--            text-decoration: none;-->
+<!--            color: #4b6cb7;-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--<div class="card">-->
+<!--    <h2>🏆 Top 3 Recommended Courses</h2>-->
+
+<!--    {% for r in results %}-->
+<!--        <div class="course">-->
+<!--            <strong>{{ r.course }}</strong><br>-->
+<!--            <span class="score">-->
+<!--                Match Strength: {{ r.percent }}% — <b>{{ r.level }}</b>-->
+<!--            </span>-->
+<!--        </div>-->
+<!--    {% endfor %}-->
+
+<!--    <div class="explain">-->
+<!--        <h3>🤖 Why this course is strongly recommended</h3>-->
+
+<!--        {% for r in strong_reasons %}-->
+<!--            <p>-->
+<!--                ✔ {{ r.feature }} :-->
+<!--                <b>{{ r.strength }}</b>-->
+<!--                ({{ r.percent }}% influence)-->
+<!--            </p>-->
+<!--        {% endfor %}-->
+<!--    </div>-->
+
+<!--    <a class="back" href="/">⬅ Back to Counselling</a>-->
+<!--</div>-->
+
+<!--</body>-->
+<!--</html>-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Recommendation Result</title>
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: #eef2f7;
+            padding: 40px;
+        }
+        .card {
+            background: #ffffff;
+            max-width: 850px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        .course {
+            background: #f8fafc;
+            padding: 16px;
+            margin: 14px 0;
+            border-left: 6px solid #4b6cb7;
+            border-radius: 8px;
+        }
+        .score {
+            font-size: 14px;
+            color: #555;
+        }
+        .explain {
+            margin-top: 30px;
+            background: #f1f5ff;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .explain h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        .explain p {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+        .back {
+            display: block;
+            margin-top: 25px;
+            text-align: center;
+            font-weight: bold;
+            text-decoration: none;
+            color: #4b6cb7;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>🏆 Top 3 Recommended Courses</h2>
+
+    {% for r in results %}
+        <div class="course">
+            <strong>{{ r.course }}</strong><br>
+            <span class="score">
+                Match Strength: {{ r.percent }}% — <b>{{ r.level }}</b>
+            </span>
+        </div>
+    {% endfor %}
+
+    <div class="explain">
+        <h3>🤖 Why this course is strongly recommended</h3>
+
+        {% for r in strong_reasons %}
+            <p>
+                ✔ {{ r.feature }} :
+                <b>{{ r.strength }}</b>
+                ({{ r.percent }}% influence)
+            </p>
+        {% endfor %}
+    </div>
+
+    <a class="back" href="/model/">⬅ Back to Counselling</a>
+</div>
+
+</body>
+</html>
